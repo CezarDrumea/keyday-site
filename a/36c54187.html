@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;align-items:center;gap:3px;height:24px;width:100%;box-sizing:border-box;padding:{{ pad }};border-radius:7px;background:{{ track }};box-shadow:{{ trackSh }};backdrop-filter:{{ bf }};-webkit-backdrop-filter:{{ bf }}"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="24"><div style="flex:1;height:{{ s.h }};border-radius:2px;background:{{ s.bg }};box-shadow:{{ s.sh }};transition:height .32s cubic-bezier(.2,.8,.2,1),background .32s ease,box-shadow .32s ease"></div></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:28},&quot;pct&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;default&quot;:42,&quot;tsType&quot;:&quot;number&quot;},&quot;n&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:24,&quot;tsType&quot;:&quot;number&quot;},&quot;tone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;,&quot;darkfixed&quot;,&quot;night&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;anim&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;on&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { k: 0 };
+  K() { const n = parseInt(this.props.n ?? 24), pct = parseFloat(this.props.pct ?? 42); return Math.max(0, Math.min(n, Math.round(n * pct / 100))); }
+  componentDidMount() { this.rp = () => this.play(); window.addEventListener('keyday-replay', this.rp); this.play(); }
+  componentWillUnmount() { clearTimeout(this.t); window.removeEventListener('keyday-replay', this.rp); }
+  componentDidUpdate(pp) { if ((pp.pct !== this.props.pct || pp.n !== this.props.n) && !this.t) this.run(); }
+  play() { clearTimeout(this.t); this.t = null; if (this.props.anim === 'off') { this.setState({ k: this.K() }); return; } this.setState({ k: 0 }); this.t = setTimeout(() => this.run(), 450); }
+  run() { const K = this.K(), k = this.state.k; if (k === K) { this.t = null; return; } const nk = k + (K > k ? 1 : -1), u = K > 0 ? Math.min(1, nk / K) : 1; this.setState({ k: nk }); this.t = setTimeout(() => this.run(), 28 + 70 * u * u); }
+  renderVals() {
+    const n = parseInt(this.props.n ?? 24), tone = this.props.tone, night = tone === 'night', dark = tone === 'dark' || tone === 'darkfixed';
+    const k = this.props.anim === 'off' ? this.K() : this.state.k, segs = [];
+    for (let i = 0; i < n; i++) { const on = i < k; segs.push({ h: on ? '10px' : '4px', bg: on ? '#F2E21B' : 'rgba(255,255,255,.26)', sh: on ? '0 0 10px rgba(242,226,27,.6)' : 'none' }); }
+    const v = (nm, x) => tone === 'dark' ? 'var(' + nm + ',' + x + ')' : x, BF = 'blur(18px) saturate(1.5)';
+    return {
+      segs, pad: night ? '0' : v('--kd-seg-pad', '0 7px'),
+      track: night ? 'transparent' : dark ? v('--kd-seg-track', 'linear-gradient(155deg,rgba(32,32,36,.66),rgba(18,18,22,.54))') : 'rgba(0,0,0,.42)',
+      trackSh: night ? 'none' : dark ? v('--kd-seg-sh', 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 20px -12px rgba(0,0,0,.45)') : 'inset 0 1px 0 rgba(255,255,255,.08)',
+      bf: night ? 'none' : dark ? v('--kd-seg-bf', BF) : BF
+    };
+  }
+}
+</script>
+</body>
+</html>

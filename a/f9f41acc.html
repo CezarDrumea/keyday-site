@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><script src="./cover.js"></script><script src="./cover3d.js"></script><script src="./paint.js"></script></helmet>
+<div ref="{{ rootRef }}" style="position:relative;width:100%;height:100%;opacity:{{ rootOp }}">
+<sc-if value="{{ reflect }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:50%;top:{{ y }};width:{{ w }};aspect-ratio:1270/416;transform:translate(-50%,50%) scaleY(-1);opacity:.42;pointer-events:none">
+<div style="position:absolute;top:0;bottom:0;left:-16%;right:-16%;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.65) 14%,rgba(0,0,0,0) 52%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.65) 14%,rgba(0,0,0,0) 52%)">
+<div style="position:absolute;top:0;bottom:0;left:12.1212%;width:75.7576%">
+<img src="{{ src }}" alt="" style="position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:{{ filt }};transition:filter 1.6s ease"><sc-if value="{{ hasPaint }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;pointer-events:none;background:{{ paintBg }};mix-blend-mode:color;opacity:.92;-webkit-mask-image:{{ paintMask }};mask-image:{{ paintMask }};-webkit-mask-size:100% 100%;mask-size:100% 100%"></div></sc-if>
+<sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 0 50%);opacity:{{ lightOpF }};transition:opacity .03s linear"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 50% 0 0);opacity:{{ lightOpR }};transition:opacity .03s linear"></sc-if>
+<sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><sc-if value="{{ useImg }}" hint-placeholder-val="{{ false }}"><img src="{{ cover }}" alt="" style="position:absolute;left:{{ cl }};top:0;width:{{ cw }};height:{{ ch }};max-width:none;clip-path:{{ clip }};transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)"></sc-if><sc-if value="{{ useCv }}" hint-placeholder-val="{{ false }}"><canvas id="{{ rcvId }}" style="position:absolute;left:{{ cl }};top:0;width:{{ cw }};height:{{ ch }};max-width:none"></canvas></sc-if></div>
+<sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 0 50%);opacity:{{ lightOp2F }};transition:opacity .03s linear"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 50% 0 0);opacity:{{ lightOp2R }};transition:opacity .03s linear"></sc-if></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<div style="position:absolute;left:50%;top:{{ y }};width:{{ w }};aspect-ratio:1270/416;transform:translate(-50%,-50%)">
+<div style="position:absolute;left:-22%;right:-22%;bottom:-9%;height:29%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,6,9,.92),rgba(6,6,9,.55) 58%,rgba(6,6,9,0));filter:blur(6px)"></div>
+<div style="position:absolute;left:-6%;right:-7%;bottom:-1.5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.96),rgba(0,0,0,.5) 62%,rgba(0,0,0,0));filter:blur(2px)"></div>
+<img src="{{ src }}" alt="Car" style="position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:{{ filt }};transition:filter 1.6s ease"><sc-if value="{{ hasPaint }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;pointer-events:none;background:{{ paintBg }};mix-blend-mode:color;opacity:.92;-webkit-mask-image:{{ paintMask }};mask-image:{{ paintMask }};-webkit-mask-size:100% 100%;mask-size:100% 100%"></div></sc-if>
+<sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 0 50%);opacity:{{ lightOpF }};transition:opacity .03s linear"></sc-if><sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 50% 0 0);opacity:{{ lightOpR }};transition:opacity .03s linear"></sc-if>
+<sc-if value="{{ shine }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 0 50%);opacity:{{ lightOpF }};transition:opacity .03s linear"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 50% 0 0);opacity:{{ lightOpR }};transition:opacity .03s linear"></sc-if>
+<sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;pointer-events:none"><sc-if value="{{ useImg }}" hint-placeholder-val="{{ false }}"><img src="{{ cover }}" alt="Car cover" style="position:absolute;left:{{ cl }};top:0;width:{{ cw }};height:{{ ch }};max-width:none;clip-path:{{ clip }};transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)"></sc-if><sc-if value="{{ useCv }}" hint-placeholder-val="{{ false }}"><canvas id="{{ cvId }}" ref="{{ cvRef }}" style="position:absolute;left:{{ cl }};top:0;width:{{ cw }};height:{{ ch }};max-width:none"></canvas></sc-if></div>
+<sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 0 50%);opacity:{{ lightOp2F }};transition:opacity .03s linear"></sc-if><sc-if value="{{ hasLights }}" hint-placeholder-val="{{ false }}"><img src="{{ lights }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 50% 0 0);opacity:{{ lightOp2R }};transition:opacity .03s linear"></sc-if>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:402,&quot;height&quot;:300},&quot;level&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.01,&quot;default&quot;:0.42,&quot;tsType&quot;:&quot;number&quot;},&quot;cover&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;on&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lights&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;on&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;y&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;50%&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;w&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;92%&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;paint&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;reflect&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;on&quot;,&quot;off&quot;],&quot;default&quot;:&quot;on&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;revealMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;onReveal&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() => void&quot;},&quot;driver&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{ p: number }&quot;}}">
+class Component extends DCLogic {
+  state = { src: null, cover: null, lights: null, imgs: null };
+  cvId = 'kcv' + (window.__kcvN = (window.__kcvN || 0) + 1);
+  setCv = el => { if (el) { this.cv = el; this.watch(el); this.draw(); } };
+  watch(el) { if (this.io) this.io.disconnect(); if (!window.IntersectionObserver) return; this.io = new IntersectionObserver(es => { this.hidden = !es[es.length - 1].isIntersecting; if (!this.hidden) this.draw(); }); this.io.observe(el); }
+  redraw = () => { this.dp = null; this.draw(); };
+  setRoot = el => { if (el === this.root) return; if (this.scr) this.scr.removeEventListener('click', this.flash); this.root = el; this.scr = null; if (el) { let n = el; while (n && !(n.nodeType === 1 && n.hasAttribute('data-screen-label'))) n = n.parentNode || n.host; this.scr = n || el; this.scr.addEventListener('click', this.flash); } };
+  flash = () => { if (!this.blink) return; clearTimeout(this.bt); let i = 0; const seq = () => { if (i >= 4) { this.setState({ fOff: false, rOff: false }); this.bt = setTimeout(this.blink, 2600 + Math.random() * 600); return; } const off = i % 2 === 0; this.setState({ fOff: off, rOff: off }); i++; this.bt = setTimeout(seq, off ? 120 : 160); }; seq(); };
+  warmPaint() { if (this.props.paint !== undefined && window.keydayPaint) { const s = this.srcOf(); if (this.warmed !== s) { this.warmed = s; setTimeout(() => window.keydayPaint(s), 60); } } }
+  componentDidMount() {
+    if (!window.keydayPaint) { let n = 0; this.pw = setInterval(() => { if (window.keydayPaint || ++n > 60) { clearInterval(this.pw); this.warmPaint(); this.forceUpdate(); } }, 100); } else this.warmPaint();
+    this.h = () => { this.setState({ src: null }, () => { this.build(); this.warmPaint(); }); };
+    this.h(); window.addEventListener('keyday-car', this.h); window.addEventListener('keyday-gl-restored', this.redraw); window.addEventListener('keyday-replay', this.replay); window.addEventListener('keyday-replay-out', this.replayOut); this.st = setTimeout(() => this.setState({ failed: true }), 9000);
+    this.blink = () => { let i = 0; const seq = () => { if (i >= 6) { this.bt = setTimeout(this.blink, 2600 + Math.random() * 600); return; } this.setState({ fOff: i % 2 === 0 }); i++; this.bt = setTimeout(seq, 70); }; seq(); };
+    this.bt = setTimeout(this.blink, 1200);
+    this.drive();
+  }
+  componentWillUnmount() { window.removeEventListener('keyday-car', this.h); window.removeEventListener('keyday-gl-restored', this.redraw); window.removeEventListener('keyday-replay', this.replay); window.removeEventListener('keyday-replay-out', this.replayOut); clearTimeout(this.lt); clearTimeout(this.st); if (this.io) this.io.disconnect(); if (this.scr) this.scr.removeEventListener('click', this.flash); cancelAnimationFrame(this.raf); clearTimeout(this.hold); clearTimeout(this.bt); cancelAnimationFrame(this.dRaf); }
+  // driver: an object { p: 0-1 } owned by the page (scroll position or a timeline). Read every frame, so moving the cover needs no re-render.
+  drive() { const d = this.props.driver; if (!d || this.dRaf) return; const loop = () => { this.dRaf = requestAnimationFrame(loop); const im = this.state.imgs; if (!im || this.hidden) return; const p = Math.max(0, Math.min(1, +d.p || 0)) * im.n; if (p !== this.pos) { this.pos = this.to = p; this.draw(); } }; this.dRaf = requestAnimationFrame(loop); }
+  srcOf() { return this.props.car || 'assets/ci-gt3t-grey.png'; }
+  build() {
+    if ((this.props.cover ?? 'on') === 'off' && (this.props.lights ?? 'on') === 'off') return;
+    const src = this.srcOf(), go = () => window.keydayCover(src, this.props.lightsFrom).then(r => { if (r && src === this.srcOf()) this.setState({ cover: r.cover, lights: r.lights, px: r.px || 0, py: r.py || 0, imgs: r.draw ? r : null }); });
+    if (window.keydayCover) go(); else { let n = 0; const t = setInterval(() => { if (window.keydayCover || ++n > 50) { clearInterval(t); if (window.keydayCover) go(); } }, 100); }
+  }
+  paint() {
+    const hx = (this.props.paint || '').trim(); if (!/^#[0-9a-f]{6}$/i.test(hx)) return {};
+    const r = parseInt(hx.slice(1, 3), 16) / 255, g = parseInt(hx.slice(3, 5), 16) / 255, b = parseInt(hx.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1));
+    if (S < 0.14) return { filt: 'grayscale(1) brightness(' + (0.42 + L * 1.25).toFixed(2) + ') contrast(' + (L < 0.3 ? 1.15 : 1.02) + ')' };
+    return { blend: hx, filt: L < 0.3 ? 'brightness(.78)' : L > 0.7 ? 'brightness(1.12)' : 'none' };
+  }
+  // real recolour from the car's own paint mask (paint.js); the old CSS tint is only a fallback while it loads
+  painted() {
+    const hx = (this.props.paint || '').trim().toLowerCase(), src = this.srcOf(); if (!/^#[0-9a-f]{6}$/.test(hx) || !window.keydayPaint) return null;
+    const key = src + '|' + hx, P = this.state.pt;
+    if (P && P.key === key) return P.url;
+    if (this.ptKey !== key) { this.ptKey = key; window.keydayPaint(src).then(r => (r ? r.recolour(hx) : null)).then(url => { if (url && this.ptKey === key) this.setState({ pt: { key, url } }); }).catch(() => {}); }
+    return P && P.key.indexOf(src + '|') === 0 ? P.url : null;
+  }
+  lvl() { return Math.max(0, Math.min(1, parseFloat(this.props.level ?? 0.42))); }
+  target() { const n = this.state.imgs.n, l = this.lvl(); return l >= 1 ? n : Math.min(n - 1, Math.round(l * n)); }
+  getCv() { if (!this.cv || !this.cv.isConnected) this.cv = document.getElementById(this.cvId); return this.cv; }
+  draw() { const cv = this.getCv(), c = this.state.imgs; if (this.hidden || !cv || !c || this.pos == null || (this.dp === this.pos && this.dc === cv && this.dk === c)) return; if (c.draw(this.pos, cv) === false) { this.dp = null; return; } this.dp = this.pos; this.dc = cv; this.dk = c; this.mirror(); }
+  mirror() { const cv = this.cv, r = document.getElementById(this.cvId + "r"); if (!cv || !r) return; if (r.width !== cv.width || r.height !== cv.height) { r.width = cv.width; r.height = cv.height; } const g = r.getContext("2d"); g.clearRect(0, 0, r.width, r.height); g.drawImage(cv, 0, 0); }
+  go(to) {
+    cancelAnimationFrame(this.raf); this.raf = null; const from = this.pos; this.to = to;
+    if (Math.abs(to - from) < 0.001) { this.pos = to; this.draw(); this.done(); return; }
+    const t0 = performance.now(), rm = parseFloat(this.props.revealMs), dur = rm > 0 ? rm : Math.max(450, Math.min(4200, Math.abs(to - from) / this.state.imgs.n * 4600));
+    const tick = now => { const t = Math.max(0, Math.min(1, (now - t0) / dur)), e = t * t * t * (t * (t * 6 - 15) + 10); this.pos = from + (to - from) * e; this.draw(); if (t < 1) this.raf = requestAnimationFrame(tick); else { this.raf = null; this.done(); } };
+    this.raf = requestAnimationFrame(tick);
+  }
+  done() { const f = this.props.onReveal; if (typeof f === 'function') f(); }
+  isStatic() { const m = this.props.intro; return m === 'off' || m === 'static'; }
+  sync() {
+    const im = this.state.imgs; if (!im) return;
+    if (this.props.driver) { if (this.pos == null) this.pos = this.to = Math.max(0, Math.min(1, +this.props.driver.p || 0)) * im.n; this.draw(); return; }
+    if (this.pos == null) { if (this.isStatic()) { this.pos = this.to = this.target(); this.draw(); } else this.load(); return; }
+    if (this.lt) return;
+    this.draw();
+    const g = this.target(); if (g !== this.to) this.go(g);
+  }
+  load() { cancelAnimationFrame(this.raf); this.raf = null; clearTimeout(this.lt); this.pos = this.to = 0; this.dp = null; this.draw(); this.fadeIn(); this.lt = setTimeout(() => { this.lt = null; this.go(this.target()); }, 420); }
+  fadeIn() { if (!this.root || !this.root.animate) return; if (this.kA) this.kA.cancel(); this.kA = this.root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+  replay = () => { if (this.isStatic()) return; if (this.state.imgs) this.load(); else this.fadeIn(); };
+  replayOut = () => { if (this.isStatic() || !this.root || !this.root.animate) return; if (this.kA) this.kA.cancel(); this.kA = this.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-in', fill: 'forwards' }); };
+  componentDidUpdate() { this.sync(); this.warmPaint(); this.drive(); }
+  renderVals() {
+    const p = this.lvl(), coverOn = (this.props.cover ?? 'on') !== 'off', fr = this.state.imgs;
+    const px = (this.state.px || 0) * 100, py = (this.state.py || 0) * 100, cwN = 100 + 2 * px;
+    let clip = 'none';
+    if (!fr) {
+      const E = ((p >= 1 ? -12 : 103 - p * 103) + px) / cwN * 100, pts = [];
+      for (let i = 0; i <= 10; i++) { const yy = i * 10, xx = E + Math.sin(i * 1.35 + 0.6) * 1.1 + (yy / 100) * 2.2; pts.push(`${xx.toFixed(2)}% ${yy}%`); }
+      clip = `polygon(-5% -5%, ${pts[0].split(' ')[0]} -5%, ${pts.join(', ')}, ${pts[10].split(' ')[0]} 105%, -5% 105%)`;
+    }
+    const cover = this.state.cover;
+    const hasCover = coverOn && !!cover && (fr ? true : p < 1);
+    const lightsOn = (this.props.lights ?? 'on') !== 'off';
+    const pp = this.painted(), pt = pp ? {} : this.paint(); return { src: pp || this.srcOf(), hasPaint: !!pt.blend, paintBg: pt.blend || 'transparent', paintMask: 'url(' + this.srcOf() + ')', filt: coverOn ? (pt.filt || 'none') : `grayscale(${(1 - p).toFixed(2)})`, y: this.props.y ?? '50%', w: this.props.w ?? '92%', hasCover, useImg: !fr, useCv: !!fr, cvRef: this.setCv, cvId: this.cvId, cover, clip, cl: `-${px.toFixed(2)}%`, cw: `${cwN.toFixed(2)}%`, ch: `${(100 + py).toFixed(2)}%`, lightOpF: this.state.fOff ? 0.04 : 1, lightOpR: this.state.rOff ? 0.04 : 1, lightOp2F: this.state.fOff ? 0 : 0.5, lightOp2R: this.state.rOff ? 0 : 0.5, rootRef: this.setRoot, rootOp: !coverOn || this.state.cover || this.state.failed ? 1 : 0, hasLights: lightsOn && !!this.state.lights, reflect: (this.props.reflect ?? "on") !== "off", rcvId: this.cvId + "r", shine: lightsOn && !!this.state.lights && !!this.props.shine && this.props.shine !== 'off', lights: this.state.lights };
+  }
+}
+</script>
+</body>
+</html>

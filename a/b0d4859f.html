@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;width:100%;height:100%;container-type:size;border-radius:50%;filter:drop-shadow(0 6cqw 8cqw rgba(0,0,0,.45))">
+<sc-if value="{{ isGold }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#6E4F0C,#F9E79F,#C9A227,#FFF6CC,#9C7414,#F2D675,#6E4F0C)"></div></sc-if>
+<sc-if value="{{ isSilver }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#565B63,#F4F6F8,#9AA0A8,#FFFFFF,#747A82,#DCE0E4,#565B63)"></div></sc-if>
+<sc-if value="{{ isBronze }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#5E3119,#F0B98A,#9C552B,#FFD9B5,#79401F,#D88D5B,#5E3119)"></div></sc-if>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#2B2B30,#4A4A51,#303036,#55555D,#2B2B30)"></div></sc-if>
+<div style="position:absolute;inset:3.5%;border-radius:50%;box-shadow:inset 0 1.5cqw 2cqw rgba(255,255,255,.45),inset 0 -2cqw 3cqw rgba(0,0,0,.35)"></div>
+<div style="position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 50% 32%,#34343B 0%,#18181C 58%,#0B0B0D 100%);box-shadow:inset 0 2.5cqw 5cqw rgba(0,0,0,.75),0 0 0 .8cqw rgba(0,0,0,.35)"></div>
+<div style="position:absolute;inset:10%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.045) 0deg 5deg,rgba(255,255,255,0) 5deg 10deg)"></div>
+<div style="position:absolute;inset:15%;border-radius:50%;box-shadow:inset 0 0 0 .7cqw rgba(255,255,255,.1)"></div>
+<div style="position:absolute;inset:0;display:grid;place-items:center">
+<sc-if value="{{ isGold }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Material Symbols Rounded';font-size:40cqw;line-height:1;font-variation-settings:'FILL' 1;background:linear-gradient(180deg,#FFF6CC 0%,#F2D675 45%,#B8901C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 1.5cqw rgba(0,0,0,.6))">{{ icon }}</span></sc-if>
+<sc-if value="{{ isSilver }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Material Symbols Rounded';font-size:40cqw;line-height:1;font-variation-settings:'FILL' 1;background:linear-gradient(180deg,#FFFFFF 0%,#D5DAE0 45%,#8A9098 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 1.5cqw rgba(0,0,0,.6))">{{ icon }}</span></sc-if>
+<sc-if value="{{ isBronze }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Material Symbols Rounded';font-size:40cqw;line-height:1;font-variation-settings:'FILL' 1;background:linear-gradient(180deg,#FFE0C2 0%,#E4A06C 45%,#8E4C25 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 1.5cqw rgba(0,0,0,.6))">{{ icon }}</span></sc-if>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Material Symbols Rounded';font-size:36cqw;line-height:1;color:#4C4C54">{{ icon }}</span></sc-if>
+</div>
+<div style="position:absolute;left:18%;right:18%;top:6%;height:30%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none"></div>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:-2%;bottom:-2%;width:34%;height:34%;border-radius:50%;background:#1C1C20;box-shadow:0 0 0 1.2cqw #0E0E10;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:20cqw;line-height:1;color:#8A8A92;font-variation-settings:'FILL' 1">lock</span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:120,&quot;height&quot;:120},&quot;icon&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;key&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;tier&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;gold&quot;,&quot;silver&quot;,&quot;bronze&quot;,&quot;locked&quot;],&quot;default&quot;:&quot;gold&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.tier ?? 'gold';
+    return { icon: this.props.icon ?? 'key', isGold: t === 'gold', isSilver: t === 'silver', isBronze: t === 'bronze', isLocked: t === 'locked' };
+  }
+}
+</script>
+</body>
+</html>
