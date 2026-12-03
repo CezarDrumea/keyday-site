@@ -541,8 +541,8 @@ class Component extends DCLogic {
       const begin = () => {
         if (this.hBegun) return; this.hBegun = true;
         if (this.rm) { const end = () => { try { hv.currentTime = Math.max(0, (hv.duration || HV.len) - 0.04); } catch (e) {} this.hFrame(HV.len); }; if (hv.readyState >= 1) end(); else hv.addEventListener('loadedmetadata', end, { once: true }); return; }
-        const go = () => { clearTimeout(this.hs); this.hs = setTimeout(() => this.hPlay(), 700); };
-        if (hv.readyState >= 2) go(); else hv.addEventListener('loadeddata', go, { once: true });
+        // play() itself starts the download: iOS Safari loads no video data before it, so waiting for loadeddata never ends
+        clearTimeout(this.hs); this.hs = setTimeout(() => this.hPlay(), 700);
       };
       // starts when the stage is on screen (on phones it sits below the text)
       this.io4 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.io4.disconnect(); begin(); } }, { threshold: 0.4 });
@@ -578,8 +578,8 @@ class Component extends DCLogic {
     if (!v) return;
     const stop = () => { v.pause(); try { v.currentTime = T_PEEK; } catch (e) {} };
     if (this.rm) { if (v.readyState >= 1) stop(); else v.addEventListener('loadedmetadata', stop, { once: true }); return; }
-    const go = () => { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(stop); const chk = () => { if (v.currentTime >= T_PEEK) { v.pause(); return; } this.pr = requestAnimationFrame(chk); }; this.pr = requestAnimationFrame(chk); };
-    if (v.readyState >= 2) go(); else { v.preload = 'auto'; v.addEventListener('loadeddata', go, { once: true }); v.load(); }
+    const go = () => { try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p && p.catch) p.catch(stop); const chk = () => { if (v.currentTime >= T_PEEK) { v.pause(); return; } this.pr = requestAnimationFrame(chk); }; this.pr = requestAnimationFrame(chk); };
+    go(); // as in the hero: on iOS, waiting for loadeddata before play() waits forever
   }
   kick() { if (!this.sRaf) this.sRaf = requestAnimationFrame(this.stepScrub); }
   // scroll sets a target; the shown progress glides toward it, so wheel steps and fast flicks still move the cover smoothly
